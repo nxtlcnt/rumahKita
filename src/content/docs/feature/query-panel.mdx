@@ -1,0 +1,156 @@
+## ✏️ Apa Itu **Query Panel**?
+
+<div className="bg-gray-50 p-6 rounded-2xl shadow-sm space-y-6 text-justify text-gray-800 text-lg leading-relaxed mb-10">
+
+<p>
+  <strong>Query Panel</strong> adalah fitur dalam platform ini yang memungkinkan
+  pengguna untuk menerapkan filter berbasis SQL ke layer peta. Terdapat dua
+  fitur utama dalam Query Panel:
+</p>
+
+<ol className="list-decimal pl-6 space-y-4">
+  <li>
+    <strong>SQL Filter</strong>
+    <br />
+    Pengguna memilih layer yang ingin difilter, lalu menulis query SQL
+    berdasarkan template sederhana yang telah disediakan. Proses ini dirancang
+    agar ramah pengguna dan cepat diterapkan. Setelah query selesai, pengguna
+    dapat menekan tombol <em>Apply</em> untuk menerapkan filter.
+  </li>
+  <li>
+    <strong>Reset All Filter</strong>
+    <br />
+    Pengguna dapat menghapus seluruh filter aktif dan mengembalikan tampilan
+    semua layer ke kondisi awal hanya dengan satu klik tombol <em>Reset</em>.
+  </li>
+</ol>
+
+<p>
+  Query Panel ini mendukung analisis terhadap lima layer utama, dengan semua
+  data atribut disimpan dalam format <em>string</em> untuk memudahkan penulisan
+  query.
+</p>
+</div>
+
+## 📚 Daftar Layer dan Field yang Didukung
+
+<div className="bg-gray-50 p-6 rounded-2xl shadow-sm overflow-x-auto mb-10">
+  <table className="min-w-full text-left border-collapse space-y-6">
+    <thead>
+      <tr className="text-gray-700">
+        <th className="border-b py-3 px-4 font-semibold">Nama Layer</th>
+        <th className="border-b py-3 px-4 font-semibold">Field Utama</th>
+        <th className="border-b py-3 px-4 font-semibold">Tipe Data</th>
+      </tr>
+    </thead>
+    <tbody className="divide-y text-gray-600">
+      <tr>
+        <td className="py-4 px-4">Tingkat Kerawanan Banjir</td>
+        <td className="py-4 px-4">Wilayah Administrasi, Kecamatan, Kota</td>
+        <td className="py-4 px-4">String, String, String</td>
+      </tr>
+      <tr>
+        <td className="py-4 px-4">Fasilitas Umum</td>
+        <td className="py-4 px-4">Wilayah Administrasi, Kecamatan, Kota</td>
+        <td className="py-4 px-4">String, String, String</td>
+      </tr>
+      <tr>
+        <td className="py-4 px-4">Prediksi Harga</td>
+        <td className="py-4 px-4">Wilayah Administrasi, Kecamatan, Kota</td>
+        <td className="py-4 px-4">String, String, String</td>
+      </tr>
+      <tr>
+        <td className="py-4 px-4">Rekomendasi Permukiman</td>
+        <td className="py-4 px-4">Wilayah Administrasi, Kecamatan, Kota</td>
+        <td className="py-4 px-4">String, String, String</td>
+      </tr>
+      <tr>
+        <td className="py-4 px-4">Rusun</td>
+        <td className="py-4 px-4">Bangunan, Longitude, Latitude</td>
+        <td className="py-4 px-4">String, Decimal, Decimal</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## 🔍 Template Query SQL untuk Tiap Layer
+
+<div className="bg-gray-50 p-6 rounded-2xl shadow-sm space-y-8">
+
+{" "}
+
+<div className="space-y-6">
+  <h3 className="text-lg font-bold text-gray-800">1. Kerawanan Banjir</h3>
+  <pre className="bg-white p-4 rounded-lg overflow-x-auto text-sm text-gray-700">
+    <code className="language-sql">
+      SELECT *, ST_AsWkb(geometry) as geom FROM TingkatKerawananBanjir.parquet
+      WHERE tingkat_kerawanan_banjir_generalized = 'Tinggi';
+    </code>
+  </pre>
+  <p className="text-gray-600">
+    🔹 Filter berdasarkan tingkat kerawanan (<code>'Tinggi'</code>,{" "}
+    <code>'Sedang'</code>, <code>'Rendah'</code>).
+  </p>
+</div>
+
+{" "}
+
+<div className="space-y-6">
+  <h3 className="text-lg font-bold text-gray-800">2. Fasilitas Umum</h3>
+  <pre className="bg-white p-4 rounded-lg overflow-x-auto text-sm text-gray-700">
+    <code className="language-sql">
+      SELECT *, ST_AsWkb(geometry) as geom FROM FasilitasUmum.parquet WHERE
+      "Jumlah Fasilitas Umum" >= 5;
+    </code>
+  </pre>
+  <p className="text-gray-600">
+    🔹 Filter berdasarkan jumlah fasilitas umum minimal tertentu.
+  </p>
+</div>
+
+{" "}
+
+<div className="space-y-6">
+  <h3 className="text-lg font-bold text-gray-800">3. Prediksi Harga</h3>
+  <pre className="bg-white p-4 rounded-lg overflow-x-auto text-sm text-gray-700">
+    <code className="language-sql">
+      SELECT *, ST_AsWkb(geometry) as geom FROM HargaPrediksi.parquet WHERE
+      "Harga Pred" = 'Murah';
+    </code>
+  </pre>
+  <p className="text-gray-600">
+    🔹 Bisa filter berdasarkan kategori harga (<code>'Murah'</code>,{" "}
+    <code>'Sedang'</code>, <code>'Mahal'</code>).
+  </p>
+</div>
+
+{" "}
+
+<div className="space-y-6">
+  <h3 className="text-lg font-bold text-gray-800">4. Rekomendasi Pemukiman</h3>
+  <pre className="bg-white p-4 rounded-lg overflow-x-auto text-sm text-gray-700">
+    <code className="language-sql">
+      SELECT *, ST_AsWkb(geometry) as geom FROM
+      RekomendasiKawasanPemukiman.parquet WHERE Rekomendas = 'Direkomendasikan';
+    </code>
+  </pre>
+  <p className="text-gray-600">
+    🔹 Filter kawasan berdasarkan status rekomendasi.
+  </p>
+</div>
+
+  <div className="space-y-6">
+    <h3 className="text-lg font-bold text-gray-800">5. Rusun</h3>
+    <pre className="bg-white p-4 rounded-lg overflow-x-auto text-sm text-gray-700">
+      <code className="language-sql">
+SELECT *, ST_AsWkb(geometry) as geom
+FROM Rusun.parquet
+WHERE Harga_Sewa < 1000000;
+      </code>
+    </pre>
+    <p className="text-gray-600">
+      🔹 Filter rusun berdasarkan harga sewa maksimal tertentu.
+    </p>
+  </div>
+
+</div>
